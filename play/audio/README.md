@@ -28,7 +28,7 @@ leave a visible status button. OpenTTD's existing auto-selection prefers the
 complete non-fallback OpenSFX/OpenMSX sets on fresh profiles. Explicit stored
 base sets, volume, playlists, play state and drivers remain under game control.
 Fresh-profile game defaults are enabled: `music.playing = true`, music volume
-50/127 and effects volume 100/127. Startup attempts to resume the output
+and effects both at 75% (95/127, the nearest representable setting). Startup attempts to resume the output
 automatically when browser policy permits. When a gesture is required, the
 first click or keypress anywhere in the game unlocks it; no separate music
 toggle or developer-tool step is needed. Existing deliberate mute/volume

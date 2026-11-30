@@ -555,7 +555,7 @@
     Module.onWarningFs=_onWarningFsImpl;
     Module.onRuntimeInitialized=()=>showGameUI();
     Module.postRun.push(showGameUI);
-    Module.locateFile=p=>/(^|\/)openttd\.(wasm|data)$/.test(p)?p+'?v=audio-4f7ba73391ab':p;
+    Module.locateFile=p=>/(^|\/)openttd\.(wasm|data)$/.test(p)?p+'?v=audio-6c58108133b0':p;
     window.onerror=()=>Module.onAbort();
 
     function downloadBinary(name, data, type='application/octet-stream'){
@@ -1061,9 +1061,9 @@
     }
   </script>
 
-  <script src="multiplayer-config.js?v=audio-4f7ba73391ab"></script>
-  <script src="multiplayer-runtime.js?v=audio-4f7ba73391ab"></script>
-  <script src="openttd.js?v=audio-4f7ba73391ab"></script>
+  <script src="multiplayer-config.js?v=audio-6c58108133b0"></script>
+  <script src="multiplayer-runtime.js?v=audio-6c58108133b0"></script>
+  <script src="openttd.js?v=audio-6c58108133b0"></script>
 
   <script>
   (function(){
