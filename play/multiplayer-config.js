@@ -4,8 +4,8 @@
  */
 window.OPENTTD_MULTIPLAYER = {
   servers: [
-    { name: 'OpenTTD World 1', address: 'game1.local:3979', websocket: 'wss://servers.openttdonline.com/game/1' },
-    { name: 'OpenTTD World 2', address: 'game2.local:3979', websocket: 'wss://servers.openttdonline.com/game/2' },
-    { name: 'OpenTTD World 3', address: 'game3.local:3979', websocket: 'wss://servers.openttdonline.com/game/3' }
+    { name: 'OpenTTD Online | Temperate', address: 'game1.local:3979', websocket: 'wss://servers.openttdonline.com/game/1' },
+    { name: 'OpenTTD Online | Sub-Arctic', address: 'game2.local:3979', websocket: 'wss://servers.openttdonline.com/game/2' },
+    { name: 'OpenTTD Online | Sub-Tropical', address: 'game3.local:3979', websocket: 'wss://servers.openttdonline.com/game/3' }
   ]
 };
