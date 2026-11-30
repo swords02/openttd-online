@@ -55,6 +55,7 @@
           https://cdn.openttd.org
           https://servers.openttd.org
           https://bananas.openttd.org
+          wss://servers.openttdonline.com
           wss://bananas-server.openttd.org
           https://content.openttd.org
           wss://content.openttd.org:3978
@@ -987,7 +988,7 @@ document.addEventListener("DOMContentLoaded", () => {
     Module.onWarningFs=_onWarningFsImpl;
     Module.onRuntimeInitialized=()=>showGameUI();
     Module.postRun.push(showGameUI);
-    Module.locateFile=p=>p;
+    Module.locateFile=p=>/(^|\/)openttd\.(wasm|data)$/.test(p)?p+'?v=mp3-bd8889b22768':p;
     window.onerror=()=>Module.onAbort();
 
     function downloadBinary(name, data, type='application/octet-stream'){
@@ -1493,7 +1494,9 @@ document.addEventListener("DOMContentLoaded", () => {
     }
   </script>
 
-  <script src="openttd.js?v=15.3"></script>
+  <script src="multiplayer-config.js?v=mp3-bd8889b22768"></script>
+  <script src="multiplayer-runtime.js?v=mp3-bd8889b22768"></script>
+  <script src="openttd.js?v=mp3-bd8889b22768"></script>
 
   <script>
   (function(){
