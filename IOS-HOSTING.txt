@@ -1,0 +1,42 @@
+iOS page and download tracking
+==============================
+
+This is the updated static website from the supplied ZIP. Upload the contents
+to your existing website host. No replacement host or new domain is needed.
+ios/index.html serves /ios (some static hosts redirect to /ios/).
+All existing iOS build links now lead to /ios. The home page includes links
+in its header, hero, project card, and footer. The sitemap includes /ios.
+
+IPA INCLUDED
+The supplied OpenTTD.ipa is hosted at downloads/OpenTTD-Online.ipa.
+The package is unchanged; only its filename was made consistent for hosting.
+Size: 41,455,565 bytes (41.5 MB).
+SHA-256: B11F866ABE21A381F7D40A84B272BE558FEF58DFF63E6DD8F78B64BD938424D9
+The Download IPA button is enabled and wired to the Analytics tracker.
+Keep the IPA on the same origin so the download attribute works reliably.
+Verify the host permits the IPA's file size. If configurable, serve it as
+application/octet-stream with Content-Disposition: attachment.
+
+TRACKING
+The iOS page uses the existing Google Analytics property G-31GTGZ1Y7T.
+The custom ipa_download event is sent once per download-link activation.
+It includes file_name, file_extension, link_url and link_text.
+ios_testflight_click records clicks on the TestFlight button separately.
+IPA files are not in GA4's default file_download extension list, so the custom
+event explicitly tracks this button rather than relying on auto-detection.
+
+After deployment, open your Analytics property's Realtime report and click
+the IPA link. Look for ipa_download. Use the Events report's event count
+for ipa_download over your chosen date range once data has been processed.
+Official guide: https://developers.google.com/analytics/devguides/collection/ga4/events
+
+Counts are download attempts, not unique people, completed file transfers,
+or app installations. Repeated clicks count again. Blocked analytics and
+direct visits to the IPA URL bypass this tracker. The download works without
+JavaScript or Analytics. For server-side counts including direct requests,
+enable your host's download/access logs or add a server endpoint; this ZIP
+contains only a static site and provides no hosting credentials or backend.
+
+Do not add these two counts together as total IPA downloads: ipa_download
+and ios_testflight_click measure different actions.
+
