@@ -271,11 +271,9 @@
     const SCEN_DIR   = LIVE_ROOT + '/scenario/';
     const HEIGHT_DIR = LIVE_ROOT + '/scenario/heightmap/';
 
-    const IDB_ROOT   = '/idb';
-    const IDB_MIRROR = IDB_ROOT + LIVE_ROOT;
 
-    const BUILD_ID  = "15.3";
-    const BUILD_KEY = "openttd_build_id";
+
+
 
     const toolbar   = document.getElementById('toolbar');
     const toggleBtn = document.getElementById('toolbar-toggle');
@@ -318,7 +316,6 @@
       logo.style.opacity=1;
     }
 
-    let __idbReady = false;
 
     function mkdirp(path){
       const parts = path.replace(/\/+$/,'').split('/').filter(Boolean);
@@ -349,63 +346,12 @@
       }
     }
 
-    function ensureIDBMounted() {
-      return new Promise((resolve, reject) => {
-        try {
-
-          const prev = (() => { try { return localStorage.getItem(BUILD_KEY); } catch(_) { return null; } })();
-          const changed = prev && prev !== BUILD_ID;
-
-          if (changed) {
-            try {
-              indexedDB.databases?.().then(dbs => dbs.forEach(db => indexedDB.deleteDatabase(db.name)));
-            } catch(_) {}
-            try { localStorage.setItem(BUILD_KEY, BUILD_ID); } catch(_) {}
-          }
-          if (!prev) { try { localStorage.setItem(BUILD_KEY, BUILD_ID); } catch(_) {} }
-
-          if (__idbReady) return resolve();
-          mkdirp(IDB_ROOT);
-          let mounted = false;
-          try { mounted = !!FS.lookupPath(IDB_ROOT).node.mounted; } catch(_) {}
-          if (!mounted) {
-            FS.mount(IDBFS, {}, IDB_ROOT);
-          }
-          FS.syncfs(true, (err) => {
-            if (err) { console.error('IDBFS initial sync failed', err); reject(err); return; }
-            __idbReady = true;
-            if (exists(IDB_MIRROR)) {
-              mkdirp(LIVE_ROOT);
-              copyTree(IDB_MIRROR, LIVE_ROOT);
-            }
-            resolve();
-          });
-        } catch (e) {
-          console.error('IDBFS mount error', e);
-          reject(e);
-        }
-      });
-    }
-
+    // The compiled pre.js owns the live IDBFS mount and startup dependency.
+    // Never delete user databases when a build changes.
+    function ensureIDBMounted() { return window.openttdInitStorage(FS, IDBFS); }
     function persistToIDB() {
-      return new Promise((resolve, reject) => {
-        try {
-          mkdirp(IDB_MIRROR);
-          copyTree(LIVE_ROOT, IDB_MIRROR);
-          FS.syncfs(false, (err) => err ? reject(err) : resolve());
-        } catch (e) { reject(e); }
-      });
+      return window.openttdPersist ? window.openttdPersist() : Promise.resolve();
     }
-
-    window.addEventListener('beforeunload', () => {
-      try { FS && FS.syncfs && FS.syncfs(false, ()=>{}); } catch(_) {}
-    });
-
-    setInterval(() => {
-      if (__idbReady) {
-        try { persistToIDB().catch(()=>{}); } catch(_) {}
-      }
-    }, 10000);
 
     function newestByMtime(dir, exts){
       try{
@@ -494,9 +440,6 @@
     Module.preRun=[]; Module.postRun=[]; Module.arguments=[];
     Module.totalDependencies=42; Module.doneDependencies=0; Module.lastDependencies=1;
 
-    Module.preRun.push(function(){
-      return ensureIDBMounted().catch(()=>{ });
-    });
 
     Module.print  = (...a)=>console.log(a.join(' '));
     Module.printErr = (...a)=>console.error(a.join(' '));
@@ -555,7 +498,7 @@
     Module.onWarningFs=_onWarningFsImpl;
     Module.onRuntimeInitialized=()=>showGameUI();
     Module.postRun.push(showGameUI);
-    Module.locateFile=p=>/(^|\/)openttd\.(wasm|data)$/.test(p)?p+'?v=audio-6c58108133b0':p;
+    Module.locateFile=p=>/(^|\/)openttd\.(wasm|data)$/.test(p)?p+'?v=audio-fab9079f0e13':p;
     window.onerror=()=>Module.onAbort();
 
     function downloadBinary(name, data, type='application/octet-stream'){
@@ -592,10 +535,9 @@
         const buf=await f.arrayBuffer();
         try{
           await ensureIDBMounted();
-          mkdirp(SAVE_DIR); mkdirp(IDB_MIRROR + '/save/');
+          mkdirp(SAVE_DIR);
           FS.writeFile(SAVE_DIR + f.name, new Uint8Array(buf));
-          FS.writeFile(IDB_MIRROR + '/save/' + f.name, new Uint8Array(buf));
-          await new Promise((res,rej)=>FS.syncfs(false,(err)=>err?rej(err):res()));
+          await persistToIDB();
           alert('Imported & saved to browser storage:\n' + SAVE_DIR+f.name);
         }catch(err){console.error(err); alert('Import failed: '+err.message);}
       };
@@ -629,10 +571,9 @@
         const buf=await f.arrayBuffer();
         try{
           await ensureIDBMounted();
-          mkdirp(SCEN_DIR); mkdirp(IDB_MIRROR + '/scenario/');
+          mkdirp(SCEN_DIR);
           FS.writeFile(SCEN_DIR + f.name, new Uint8Array(buf));
-          FS.writeFile(IDB_MIRROR + '/scenario/' + f.name, new Uint8Array(buf));
-          await new Promise((res,rej)=>FS.syncfs(false,(err)=>err?rej(err):res()));
+          await persistToIDB();
           alert('Imported & saved to browser storage:\n' + SCEN_DIR+f.name);
         }catch(err){console.error(err); alert('Import failed: '+err.message);}
       };
@@ -669,10 +610,9 @@
         const buf=await f.arrayBuffer();
         try{
           await ensureIDBMounted();
-          mkdirp(HEIGHT_DIR); mkdirp(IDB_MIRROR + '/scenario/heightmap/');
+          mkdirp(HEIGHT_DIR);
           FS.writeFile(HEIGHT_DIR + f.name, new Uint8Array(buf));
-          FS.writeFile(IDB_MIRROR + '/scenario/heightmap/' + f.name, new Uint8Array(buf));
-          await new Promise((res,rej)=>FS.syncfs(false,(err)=>err?rej(err):res()));
+          await persistToIDB();
           alert('Imported heightmap & saved to browser storage:\n' + HEIGHT_DIR+f.name + '\n\nLoad via Scenario Editor → Heightmap.');
         }catch(err){console.error(err); alert('Import failed: '+err.message);}
       };
@@ -928,10 +868,9 @@
         const bytes = await __driveDownloadBytes(picked.id);
 
         await ensureIDBMounted();
-        mkdirp(SAVE_DIR); mkdirp(IDB_MIRROR + '/save/');
+        mkdirp(SAVE_DIR);
         FS.writeFile(SAVE_DIR + picked.name, bytes);
-        FS.writeFile(IDB_MIRROR + '/save/' + picked.name, bytes);
-        await new Promise((res,rej)=>FS.syncfs(false,(err)=>err?rej(err):res()));
+        await persistToIDB();
 
         alert('Imported from Google Drive & saved to browser storage:\n' + SAVE_DIR + picked.name);
       }catch(e){
@@ -986,10 +925,9 @@
         const bytes = await __driveDownloadBytes(picked.id);
 
         await ensureIDBMounted();
-        mkdirp(SCEN_DIR); mkdirp(IDB_MIRROR + '/scenario/');
+        mkdirp(SCEN_DIR);
         FS.writeFile(SCEN_DIR + picked.name, bytes);
-        FS.writeFile(IDB_MIRROR + '/scenario/' + picked.name, bytes);
-        await new Promise((res,rej)=>FS.syncfs(false,(err)=>err?rej(err):res()));
+        await persistToIDB();
 
         alert('Imported from Google Drive & saved to browser storage:\n' + SCEN_DIR + picked.name);
       }catch(e){
@@ -1048,10 +986,9 @@
         const bytes = await __driveDownloadBytes(picked.id);
 
         await ensureIDBMounted();
-        mkdirp(HEIGHT_DIR); mkdirp(IDB_MIRROR + '/scenario/heightmap/');
+        mkdirp(HEIGHT_DIR);
         FS.writeFile(HEIGHT_DIR + picked.name, bytes);
-        FS.writeFile(IDB_MIRROR + '/scenario/heightmap/' + picked.name, bytes);
-        await new Promise((res,rej)=>FS.syncfs(false,(err)=>err?rej(err):res()));
+        await persistToIDB();
 
         alert('Imported heightmap from Google Drive & saved to browser storage:\n' + HEIGHT_DIR + picked.name + '\n\nLoad via Scenario Editor → Heightmap.');
       }catch(e){
@@ -1061,9 +998,10 @@
     }
   </script>
 
-  <script src="multiplayer-config.js?v=audio-6c58108133b0"></script>
-  <script src="multiplayer-runtime.js?v=audio-6c58108133b0"></script>
-  <script src="openttd.js?v=audio-6c58108133b0"></script>
+  <script src="multiplayer-config.js?v=audio-fab9079f0e13"></script>
+  <script src="persistence.js?v=rejoin2"></script>
+  <script src="multiplayer-runtime.js?v=audio-fab9079f0e13"></script>
+  <script src="openttd.js?v=audio-fab9079f0e13"></script>
 
   <script>
   (function(){
