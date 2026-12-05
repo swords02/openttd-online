@@ -1,95 +1,16 @@
 <!doctype html>
-<html lang="en">
-<head>
-  <!-- Google tag (gtag.js) -->
-<script async src="https://www.googletagmanager.com/gtag/js?id=G-31GTGZ1Y7T"></script>
-<script>
-  window.dataLayer = window.dataLayer || [];
-  function gtag(){dataLayer.push(arguments);}
-  gtag('js', new Date());
-
-  gtag('config', 'G-31GTGZ1Y7T');
-</script>
+<html lang="en"><head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
   <title>Privacy Policy – OpenTTD Online</title>
-  <meta name="description" content="Privacy Policy for openttdonline.com, the browser-playable version of OpenTTD." />
+  <meta name="description" content="How OpenTTD Online handles browser saves, multiplayer identities, reviews, optional Google Drive access, analytics and advertising." />
   <link rel="icon" href="/favicon.png" />
-
-  <style>
-    :root{
-      --bg:#0e1117; --card:#171a22; --text:#e6edf3; --muted:#97a3b6;
-      --accent:#f59e0b; --accent-2:#22c55e; --maxw:1100px; --radius:14px;
-      --shadow:0 10px 30px rgba(0,0,0,.35); --space:24px;
-    }
-    *{box-sizing:border-box}
-    html,body{
-      margin:0; padding:0; background:var(--bg); color:var(--text);
-      font-family:system-ui,-apple-system,Segoe UI,Roboto,Inter,Arial,sans-serif;
-      -webkit-text-size-adjust:100%;
-    }
-    a{color:inherit;text-decoration:none}
-
-    .container{width:100%;max-width:var(--maxw);margin:0 auto;padding:var(--space)}
-    header{
-      position:sticky; top:0; z-index:10;
-      backdrop-filter:saturate(140%) blur(6px);
-      background:rgba(14,17,23,.78);
-      border-bottom:1px solid #232838;
-      padding-top: env(safe-area-inset-top);
-    }
-    .nav{display:flex;align-items:center;gap:18px;padding:10px 0}
-    .nav .brand{display:flex;align-items:center;gap:10px;font-weight:700}
-    .pill{
-      padding:8px 12px;border:1px solid #2a3145;border-radius:999px;
-      color:var(--muted);font-size:12px;line-height:1
-    }
-    .cta{
-      display:inline-flex;align-items:center;justify-content:center;min-height:44px;
-      background:linear-gradient(180deg,var(--accent),#dd8a05);color:#111;
-      padding:10px 16px;font-weight:700;border-radius:12px;border:0;cursor:pointer
-    }
-    .cta.secondary{background:#22293a;color:var(--text);border:1px solid #2a3145}
-    main.container{padding-top:28px}
-
-    .card{
-      background:var(--card);border:1px solid #232838;border-radius:var(--radius);
-      padding:18px;box-shadow:var(--shadow)
-    }
-    h1{font-size:clamp(26px,4vw,36px);margin:0 0 6px}
-    h2{font-size:20px;margin-top:22px}
-    p,li{color:var(--muted)}
-
-    footer{padding:28px 0 60px;color:var(--muted);border-top:1px solid #232838}
-
-    /* Mobile-first enhancements */
-    @media (max-width: 720px){
-      :root{--space:18px}
-      .nav{gap:12px}
-      .pill{display:none} /* save header space on small screens */
-      .cta{width:100%}    /* full-width tap targets when used */
-      main.container{padding-top:20px}
-      .card{padding:16px}
-      h2{margin-top:18px}
-      footer{padding:22px 0 44px}
-      .footer-row{gap:8px}
-    }
-    @media (max-width: 420px){
-      .container{padding:16px}
-      .cta{padding:12px 14px}
-    }
-
-    /* Respect reduced motion */
-    @media (prefers-reduced-motion: reduce){
-      *{scroll-behavior:auto}
-    }
-  </style>
-  <link rel="stylesheet" href="/assets/site-navigation.css?v=20969439bcbe" />
-  <script src="/assets/site-navigation.js?v=20969439bcbe" defer></script>
-</head>
-<body>
-  <!-- Matching site header -->
-  <!-- site-header:start -->
+  <link rel="stylesheet" href="/assets/site-legal.css?v=20261204" />
+  <link rel="stylesheet" href="/assets/site-navigation.css?v=61079f93feaa" />
+  <script src="/assets/site-navigation.js?v=61079f93feaa" defer></script>
+  <link rel="canonical" href="https://openttdonline.com/privacy" />
+</head><body>
+<!-- site-header:start -->
   <a class="site-skip-link" href="#main-content">Skip to content</a>
   <header class="site-header" id="site-header">
     <div class="site-shell">
@@ -112,76 +33,55 @@
     </div>
   </header>
   <!-- site-header:end -->
+<main id="main-content" tabindex="-1" class="site-legal"><article>
+<p class="site-legal-eyebrow">OpenTTD Online · Overgrown Studio</p>
+<h1>Privacy Policy</h1><p class="site-legal-date">Last updated: <time datetime="2026-12-04">December 4, 2026</time></p>
 
-  <main id="main-content" tabindex="-1" class="container">
-    <article class="card">
-      <header>
-        <h1>Privacy Policy</h1>
-        <p>Last updated: 2026-11-30</p>
-      </header>
-
-      <h2>1. Introduction</h2>
-      <p>This Privacy Policy explains how information is collected, used, and protected when you use <strong>openttdonline.com</strong> (“the Site”). The Site is a community fan project that provides a browser-playable version of OpenTTD.</p>
-
-      <h2>2. Information We Collect</h2>
-      <p>The Site does not require an account or login to play. Some pages use Google Analytics to measure visits and interactions, including the iOS download events described below.</p>
-
-      <h3>2.1 Local Storage</h3>
-      <p>The game may store configuration files, save files, and preferences in your browser’s local storage or IndexedDB. This data remains on your device unless you choose to export or clear it.</p>
-
-      <h3>2.2 Website Analytics</h3>
-      <p>Pages with Google Analytics may collect usage data such as:</p>
-      <ul>
-        <li>Pages visited and approximate time spent</li>
-        <li>Browser/OS type</li>
-        <li>Approximate region (no precise location)</li>
-        <li>Referring website</li>
-      </ul>
-      <p>Analytics data helps us understand site usage and improve the project.</p>
-
-      <h3>2.3 iOS Download Analytics</h3><p>The iOS download page uses Google Analytics to measure page visits, IPA download button clicks, and TestFlight link clicks. Download events include the file name and link URL. These events measure download attempts, not completed downloads or app installations. Analytics may be blocked by your browser settings or extensions.</p><h2>3. Cookies</h2>
-      <p>Google Analytics and third-party services may use cookies or similar technologies. You can manage cookies and tracking through your browser settings.</p>
-
-      <h2>4. Save Files & Uploaded Data</h2>
-      <p>When you import a save file to play in the browser:</p>
-      <ul>
-        <li>The file is processed locally within your browser.</li>
-        <li>No save files are uploaded to the server by default.</li>
-        <li>No game content is transmitted to us unless explicitly documented for a specific feature.</li>
-      </ul>
-
-      <h2>5. Third-Party Links</h2>
-      <p>The Site may link to external resources (e.g., OpenTTD.org, mod repositories). Those sites have their own privacy policies, which we do not control.</p>
-
-      <h2>6. Children’s Privacy</h2>
-      <p>The Site is not directed at children under 13. We do not knowingly collect personal data from children.</p>
-
-      <h2>7. Changes to This Privacy Policy</h2>
-      <p>We may update this policy from time to time. Revisions will be posted on this page with an updated “Last updated” date.</p>
-
-      <h2>8. Contact</h2>
-      <p>For privacy-related questions, contact: <em>overgrown3d@gmail.com</em></p>
-    </article>
-  </main>
-
-  <!-- site-footer:start -->
+<p class="site-legal-lead">This policy explains what happens to information when you visit OpenTTD Online, play the browser game, join multiplayer, submit a review, or use optional cloud-file features.</p>
+<p>OpenTTD Online is an unofficial community project operated by Overgrown Studio. This policy covers our website and its browser-based features. Independent game servers, external services, and native app features may have their own notices. Contact us at <a href="mailto:overgrown3d@gmail.com">overgrown3d@gmail.com</a>.</p>
+<nav class="site-legal-toc" aria-label="Privacy policy sections"><a href="#local-data">Game data</a><a href="#multiplayer">Multiplayer</a><a href="#reviews">Reviews &amp; contact</a><a href="#google-drive">Google Drive</a><a href="#analytics-ads">Analytics &amp; ads</a><a href="#choices">Your choices</a></nav>
+<h2 id="local-data">1. Game files and player identity</h2>
+<p>You can play without creating an OpenTTD Online account. The browser game uses local storage and IndexedDB for saves, settings, preferences, and its persistent game filesystem. It also retains a private/public player key pair and locally recoverable identities so supported multiplayer servers can recognize returning players.</p>
+<p>Keep backups of important saves. Clearing website data, private browsing, a different browser/profile, or moving to another website origin can remove or separate your local data and company identity. We cannot reconstruct a lost private player key from your display name.</p>
+<p>Files selected with the local import feature are read in your browser. Importing a file alone does not upload it to our website. Exporting downloads a copy to your device. Multiplayer and the optional Google Drive features transfer data as described below.</p>
+<h2 id="multiplayer">2. Multiplayer and community servers</h2>
+<p>When you connect, the WebSocket gateway receives connection information such as your IP address, connection times, and technical traffic. The game server receives the connection forwarded by the gateway, along with your display name, public player identity, authentication messages, gameplay actions, and chat. Multiplayer synchronizes game state, including map/save data, between the server and connected clients. Names, company information, actions, and chat may be visible to other players.</p>
+<p>Your private player key is kept in local player storage and used by the game to prove your identity; a company name or player name is not an access credential. Do not share private keys, passwords, or sensitive personal information in chat.</p>
+<p>Our gateway forwards game traffic to configured servers. Server operators may retain logs, saves, chat, and moderation records and apply their own rules. Independently hosted community servers are controlled by their respective operators; contact that operator about data they hold. Traffic routing does not make a community server part of Overgrown Studio.</p>
+<h2 id="reviews">3. Reviews, server requests, and contact</h2>
+<p>Submitting a review sends the name you enter, rating, review text, and game identifier to our review service, hosted using Cloudflare. Reviews are moderated, and approved names, ratings, text, and dates are public. The service and hosting providers also receive normal request metadata, such as an IP address and browser information. Avoid entering sensitive information in a review.</p>
+<p>If you email us or request a server listing, we receive the contact details, server details, attachments, and message you choose to send. We use them to respond, troubleshoot, moderate submissions, and manage listings. Do not send passwords or private player/SSH keys.</p>
+<h2 id="google-drive">4. Optional Google Drive import and export</h2>
+<p>Google Drive access starts when you choose a Drive feature and authorize Google access. The current website requests the <code>drive.file</code> permission to work with files you select for this app or create through it; it does not request unrestricted access to every file in your Drive.</p>
+<p>A selected file is downloaded from Google to your browser for import. A Drive export uploads the file you choose from the game to Google Drive, optionally in a folder you select. The browser uses an access token for those requests. The current client keeps that token in page memory rather than intentionally writing it to persistent browser storage. These file requests go from the browser to Google's APIs; the feature does not send your Google password to us.</p>
+<p>You can revoke this app's access in your <a href="https://myaccount.google.com/connections" target="_blank" rel="noopener">Google Account connections</a>. Revoking access does not delete files already saved in Drive; manage those in Drive. Google's <a href="https://policies.google.com/privacy" target="_blank" rel="noopener">Privacy Policy</a> also applies to its services.</p>
+<h2 id="analytics-ads">5. Hosting, analytics, advertising, and cookies</h2>
+<p>Hosting, security, and delivery providers receive information needed to serve requests, such as IP addresses, URLs, timestamps, browser/device details, and error/security events. This information supports delivery, troubleshooting, and abuse prevention.</p>
+<p>The website includes Google Analytics and, on some pages, Google AdSense advertising code. These services can receive page URLs, IP addresses, device/browser details, identifiers, and usage events and can use cookies or similar technologies. Analytics helps us understand visits and feature use. The iOS page measures download and TestFlight link clicks, including the linked file/URL; a click is not proof of a completed installation.</p>
+<p>Google and its advertising partners may use information for ad delivery, measurement, fraud prevention, and personalized advertising depending on applicable settings and consent. See <a href="https://policies.google.com/technologies/partner-sites" target="_blank" rel="noopener">how Google uses information from partner sites</a> and <a href="https://myadcenter.google.com/" target="_blank" rel="noopener">Google's ad controls</a>. Browser cookie controls and tracking protection may limit these services. Local game storage is also used for functional saves and identity; clearing all website data can affect gameplay and company access.</p>
+<h2>6. Payments and external services</h2>
+<p>Support links open services such as PayPal and Buy Me a Coffee. Those providers handle payment details under their own policies. Do not send card information by email. External links, official content downloads, Apple/TestFlight services, and independently hosted servers are subject to their providers' practices.</p>
+<h2>7. Retention and security</h2>
+<p>Local game data remains on your device until you, your browser, or your device removes it. Files exported to Drive remain there until managed in Drive. We retain reviews and correspondence as needed to provide those features, handle requests, prevent abuse, and meet applicable obligations. Hosting, analytics, advertising, and independent server providers set their own retention practices; we do not promise a single retention period across these systems.</p>
+<p>No online service or local storage system can guarantee perfect security or availability. Use backups and avoid sharing information you would not want other players or the public to see.</p>
+<h2 id="choices">8. Your choices and privacy requests</h2>
+<p>You can choose not to submit reviews, connect to multiplayer, or authorize Drive. You can manage browser cookies/storage, Google's privacy settings, and third-party app access. Export your saves before clearing storage. Clearing local storage does not remove a published review or server-side records.</p>
+<p>Depending on applicable law, you may have rights to access, correct, delete, or restrict use of your personal information, or to object or complain to a relevant privacy authority. Email <a href="mailto:overgrown3d@gmail.com">overgrown3d@gmail.com</a> with enough detail to locate the information and verify the request. We may need to confirm your connection to the data. Contact independent providers directly for information they control.</p>
+<h2>9. Children and policy changes</h2>
+<p>This website is not intended for children under 13. Please do not submit children's personal information. A parent or guardian who believes a child has provided personal information can contact us to request review and removal of information we control.</p>
+<p>We may revise this policy as the project changes. The current version and updated date will appear here. Our <a href="/terms">Terms of Service</a> describe use of the website and multiplayer features.</p>
+</article></main>
+<!-- site-footer:start -->
   <footer class="site-footer" id="site-footer">
     <div class="site-footer-shell">
-      <div class="site-footer-intro"><a class="site-brand" href="/"><img src="/favicon.png" width="26" height="26" alt="" /><span>OpenTTD Online</span></a><p>Build your transport empire. Play together.</p></div>
+      <div class="site-footer-intro"><a class="site-brand" href="/"><img src="/favicon.png" width="26" height="26" alt="" /><span>OpenTTD Online</span></a><p>© <span id="y" data-site-year>2026</span> <a class="site-studio-link" href="https://overgrownstudio.com/">Overgrown Studio</a></p></div>
       <nav class="site-footer-grid" aria-label="Footer navigation">
         <section class="site-footer-group" aria-label="Play &amp; learn"><h2>Play &amp; learn</h2><ul><li><a class="site-footer-link" href="/">Home</a></li><li><a class="site-footer-link" href="/play" target="_blank" rel="noopener">Launch Game</a></li><li><a class="site-footer-link" href="/ios">Get iOS App</a></li><li><a class="site-footer-link" href="/#about">About</a></li><li><a class="site-footer-link" href="/#features">Features</a></li><li><a class="site-footer-link" href="/#tutorial">Getting Started</a></li><li><a class="site-footer-link" href="https://wiki.openttd.org/en/Manual/Tutorial/" target="_blank" rel="noopener">Official OpenTTD Tutorial</a></li></ul></section>
         <section class="site-footer-group" aria-label="Community"><h2>Community</h2><ul><li><a class="site-footer-link" href="/servers">Host a Server</a></li><li><a class="site-footer-link" href="/updates">Updates</a></li><li><a class="site-footer-link" href="/#reviews">Player Reviews</a></li><li><a class="site-footer-link" href="/donate">Support OpenTTD Online</a></li><li><a class="site-footer-link" href="/contact">Contact</a></li></ul></section>
-        <section class="site-footer-group" aria-label="Project"><h2>Project</h2><ul><li><a class="site-footer-link" href="https://embed.openttdonline.com/" target="_blank" rel="noopener">Embed OpenTTD Online</a></li><li><a class="site-footer-link" href="https://github.com/swords02/openttd-online" target="_blank" rel="noopener">View Source</a></li><li><a class="site-footer-link" href="/privacy" aria-current="page">Privacy</a></li></ul></section>
+        <section class="site-footer-group" aria-label="Project"><h2>Project</h2><ul><li><a class="site-footer-link" href="https://embed.openttdonline.com/" target="_blank" rel="noopener">Embed OpenTTD Online</a></li><li><a class="site-footer-link" href="https://github.com/swords02/openttd-online" target="_blank" rel="noopener">View Source</a></li><li><a class="site-footer-link" href="/privacy" aria-current="page">Privacy</a></li><li><a class="site-footer-link" href="/terms">Terms of Service</a></li></ul></section>
       </nav>
-      <div class="site-footer-bottom"><p>© <span id="y" data-site-year>2026</span> <a class="site-studio-link" href="https://overgrownstudio.com/">Overgrown Studio</a></p><p>An unofficial community project. Not affiliated with or endorsed by the official OpenTTD team.</p></div>
+      <div class="site-footer-bottom"><p>An unofficial community project. Not affiliated with or endorsed by the official OpenTTD team.</p></div>
     </div>
   </footer>
   <!-- site-footer:end -->
-
-  <script>
-    document.getElementById('y').textContent = new Date().getFullYear();
-  </script>
-</body>
-</html>
-
-
+</body></html>

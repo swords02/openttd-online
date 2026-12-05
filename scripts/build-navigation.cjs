@@ -35,11 +35,11 @@ function footer(page) {
   return `<!-- site-footer:start -->
   <footer class="site-footer" id="site-footer">
     <div class="site-footer-shell">
-      <div class="site-footer-intro"><a class="site-brand" href="/"><img src="/favicon.png" width="26" height="26" alt="" /><span>${escape(config.brand)}</span></a><p>Build your transport empire. Play together.</p></div>
+      <div class="site-footer-intro"><a class="site-brand" href="/"><img src="/favicon.png" width="26" height="26" alt="" /><span>${escape(config.brand)}</span></a><p>© <span id="y" data-site-year>2026</span> ${link(config.studio, page, 'site-studio-link')}</p></div>
       <nav class="site-footer-grid" aria-label="Footer navigation">
         ${config.footer.map(group => `<section class="site-footer-group" aria-label="${escape(group.label)}"><h2>${escape(group.label)}</h2><ul>${group.links.map(item => `<li>${link(item, page, 'site-footer-link')}</li>`).join('')}</ul></section>`).join('\n        ')}
       </nav>
-      <div class="site-footer-bottom"><p>© <span id="y" data-site-year>2026</span> ${link(config.studio, page, 'site-studio-link')}</p><p>An unofficial community project. Not affiliated with or endorsed by the official OpenTTD team.</p></div>
+      <div class="site-footer-bottom"><p>An unofficial community project. Not affiliated with or endorsed by the official OpenTTD team.</p></div>
     </div>
   </footer>
   <!-- site-footer:end -->`;
@@ -61,6 +61,14 @@ for (const page of config.pages) {
   else html = html.replace(/(\/assets\/site-navigation\.(?:css|js))\?v=[^"']+/g, '$1?v=' + assetVersion);
   html = html.replace(/<main\b([^>]*)>/, (all, attrs) => /\bid=/.test(attrs) ? all : `<main id="main-content" tabindex="-1"${attrs}>`);
   html = html.replace(/getElementById\((['"])year\1\)/g, "getElementById('y')");
+  const canonical = `<link rel="canonical" href="${escape(config.siteUrl + page.path)}" />`;
+  if (/<link\b[^>]*rel="canonical"[^>]*>/.test(html)) html = html.replace(/<link\b[^>]*rel="canonical"[^>]*>/, canonical);
+  else html = html.replace('</head>', '  ' + canonical + '\n</head>');
   fs.writeFileSync(file, html);
 }
+const sitemapPages = [...config.pages, ...config.sitemap.extraPages];
+if (new Set(sitemapPages.map(page => page.path)).size !== sitemapPages.length) throw Error('Duplicate sitemap route');
+for (const page of sitemapPages) if (!fs.existsSync(path.join(root, page.file))) throw Error('Missing sitemap page: ' + page.file);
+fs.writeFileSync(path.join(root, 'sitemap.xml'), '<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n' + sitemapPages.map(page => `  <url><loc>${escape(config.siteUrl + page.path)}</loc><lastmod>${escape(page.lastmod || config.sitemap.lastmod)}</lastmod></url>`).join('\n') + '\n</urlset>\n');
+fs.writeFileSync(path.join(root, 'robots.txt'), 'User-agent: *\nAllow: /\n\nSitemap: ' + config.siteUrl + '/sitemap.xml\n');
 console.log('Built shared navigation for ' + config.pages.length + ' main pages.');
