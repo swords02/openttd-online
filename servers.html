@@ -4,7 +4,7 @@
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
   <title>Host a Community Server | OpenTTD Online</title>
-  <meta name="description" content="Set up an OpenTTD 15.3 community server and request a listing in OpenTTD Online. A simple Docker starter, setup steps, and answers for hosts." />
+  <meta name="description" content="Set up an OpenTTD 15.3 community server and request a listing in OpenTTD Online. Normal server setup, public listing details, and answers for hosts." />
   <link rel="canonical" href="https://openttdonline.com/servers" />
   <link rel="icon" type="image/png" href="/favicon.png" />
   <style>
@@ -38,7 +38,7 @@
         <p class="lead">Run your own OpenTTD server and request a place in OpenTTD Online’s multiplayer list.</p>
         <p>Use a normal OpenTTD server on a computer or VPS. We handle the WebSocket connection after your listing is approved.</p>
         <div class="actions"><a class="cta" href="#setup">Set up a normal server</a><a class="cta secondary" href="#request">I already host a server</a></div>
-        <p class="small">OpenTTD 15.3 · A reachable game port · Docker is optional</p>
+        <p class="small">OpenTTD 15.3 · A reachable game port · Standard server hosting</p>
       </div>
       <figure class="shot"><img src="/images/screenshot-2.webp" alt="An OpenTTD transport network with coastal towns, trains and ships" width="1200" height="900" /><figcaption>Your server keeps the world and its companies. Players join from a compatible client.</figcaption></figure>
     </section>
@@ -47,10 +47,9 @@
       <h2 id="setup-title">Get set up in four steps</h2>
       <p>The first three steps are ordinary OpenTTD hosting. Requesting a listing is the extra step for our players. Already hosting? <a href="#request">Send us your server details</a>.</p>
       <ol class="steps">
-        <li class="step"><div><h3>Start a normal OpenTTD server</h3><p>Install <strong>OpenTTD 15.3</strong> with base graphics on your host. Use <strong>Multiplayer → Start Server</strong> in the desktop game, or launch its dedicated server from a terminal:</p><div class="code-box"><pre><code id="start-command">openttd -D</code></pre><button class="copy" type="button" data-copy="start-command" aria-label="Copy dedicated server command">Copy</button></div><p class="small">Use your installed executable’s path if needed. On Windows, the executable is <span class="path">openttd.exe</span>. This works with the standard game; no custom server build or WebSocket software is required.</p><details><summary>Prefer Docker? Use the optional starter.</summary><p><a href="/downloads/openttd-community-server-starter.zip" download>Download the Docker starter</a>, extract it, and change <span class="path">server_name</span> in <span class="path">community-server/server/openttd.cfg</span> before the first launch. With Docker running, open a terminal in the extracted folder:</p><div class="code-box"><pre><code id="docker-command">cd community-server
-docker compose up -d --build game</code></pre><button class="copy" type="button" data-copy="docker-command" aria-label="Copy Docker server commands">Copy</button></div><p>The first build downloads the game and base graphics. Your config and saves stay in the <span class="path">game-data</span> volume.</p></details></div></li>
+        <li class="step"><div><h3>Start a normal OpenTTD server</h3><p>Install <strong>OpenTTD 15.3</strong> with base graphics on your host. Use <strong>Multiplayer → Start Server</strong> in the desktop game, or launch its dedicated server from a terminal:</p><div class="code-box"><pre><code id="start-command">openttd -D</code></pre><button class="copy" type="button" data-copy="start-command" aria-label="Copy dedicated server command">Copy</button></div><p class="small">Use your installed executable’s path if needed. On Windows, the executable is <span class="path">openttd.exe</span>. This works with the standard game; no custom server build or WebSocket software is required.</p></div></li>
         <li class="step"><div><h3>Name your world and keep it saved</h3><p>Choose a server name, start a new world or load an existing save, and keep the host running. Preserve your saves and configuration across restarts.</p><p>Choose <strong>Public</strong> if you also want to appear in OpenTTD’s own directory. Our gateway can also connect directly to a reachable server that is not advertised there. Keep custom content compatible with your players.</p></div></li>
-        <li class="step"><div><h3>Make it reachable</h3><p>Use a public hostname or IP. Allow or forward <strong>port 3979 TCP and UDP</strong> to the server for the starter’s public hosting setup.</p><p>If only our gateway will connect, we can help confirm the required TCP access. If your connection cannot accept inbound traffic, use an externally reachable host.</p><p class="small">If using Docker, check startup with <span class="path">docker compose logs --tail=60 game</span>.</p></div></li>
+        <li class="step"><div><h3>Make it reachable</h3><p>Use a public hostname or IP. Allow or forward <strong>port 3979 TCP and UDP</strong> to your server for direct public hosting.</p><p>If only our gateway will connect, we can help confirm the required TCP access. If your connection cannot accept inbound traffic, use an externally reachable host.</p><p class="small">Confirm the game is reachable from another network before requesting your listing.</p></div></li>
         <li class="step"><div><h3>Request your listing</h3><p>Send the details below. We’ll check compatibility and reachability, add an approved WebSocket route, and include your server in the supported client list.</p><p><strong>You do not need to build your own WebSocket gateway</strong> for the centrally managed listing.</p><a class="cta secondary" href="#request">Prepare server details</a></div></li>
       </ol>
       <p class="status" id="copy-status" role="status" aria-live="polite"></p>
@@ -59,7 +58,7 @@ docker compose up -d --build game</code></pre><button class="copy" type="button"
       <h2 id="public-title">Appear in the regular OpenTTD server list too</h2>
       <p><strong>Yes, your server can be on both lists.</strong> Choose <strong>Public</strong> in the desktop game’s Start Server window, or run this in your dedicated server’s OpenTTD console:</p>
       <div class="code-box"><pre><code id="public-command">set server_game_type public</code></pre><button class="copy" type="button" data-copy="public-command" aria-label="Copy public server setting">Copy</button></div>
-      <p>For a persistent config, set <span class="path">server_game_type = public</span> under <span class="path">[network]</span> in the server’s active <span class="path">openttd.cfg</span>. Save and stop the server before editing that file. Our optional Docker starter already uses this setting.</p>
+      <p>For a persistent config, set <span class="path">server_game_type = public</span> under <span class="path">[network]</span> in the server’s active <span class="path">openttd.cfg</span>. Save and stop the server before editing that file. Keep this setting when restarting the server if you want it to remain advertised.</p>
       <ul><li><strong>Official OpenTTD directory:</strong> the game server registers with OpenTTD’s Game Coordinator. Check the desktop game’s public server browser or <a href="https://servers.openttd.org/" target="_blank" rel="noopener">the official server list</a> after registration succeeds.</li><li><strong>OpenTTD Online:</strong> send a listing request below. We add the approved WebSocket route and our client-list entry. A listing in either directory does not automatically create a listing in the other.</li></ul>
       <p>If it does not appear, confirm Public visibility, check the server’s registration logs, and verify DNS and network access. Allow normal game-port access for direct players; opening only the WebSocket gateway is not the same as exposing the game server.</p>
       <details><summary>Network details for public advertising</summary><p>OpenTTD 15.3 uses TCP 3976 for its Game Coordinator, with outbound TCP 3975/3974 for STUN/TURN fallback. The default game port is TCP/UDP 3979. Permit the necessary outbound connections and configure inbound game-port access for direct hosting. For several game containers on one host, the operator must plan distinct game ports and consistent advertising/port mappings. The existing central gateway routes do not publish those TCP listeners automatically.</p></details>
@@ -67,16 +66,36 @@ docker compose up -d --build game</code></pre><button class="copy" type="button"
     <section id="request" aria-labelledby="request-title">
       <h2 id="request-title">Ready to join the community list?</h2>
       <div class="request">
-        <div><h3>Send us your server details</h3><p>Fill in the template, then email it to the project contact. A listing request is reviewed before anything goes live.</p><p>Include your content requirements and reset policy so players know what to expect.</p><p class="small">Keep administrator passwords, SSH credentials, and private player keys to yourself.</p><div class="actions"><a class="cta" href="mailto:overgrown3d@gmail.com?subject=OpenTTD%20Online%20community%20server%20listing">Email a listing request</a></div><a href="/contact">Other contact information</a></div>
-        <div><label for="server-details">Server details template</label><textarea id="server-details" spellcheck="false">Server name:
+        <div><h3>Send us your server details</h3><p>Fill in the template, including a working contact email, then send it to the project contact. Private contact fields are for the operator; the public support link is optional.</p><p>Complete the required fields and choose Yes or No for authorization. Leave the slug as auto if you want us to assign it. Every field marked optional can be left blank.</p><p class="small">Keep administrator passwords, SSH credentials, and private player keys to yourself.</p><div class="actions"><a class="cta" href="mailto:overgrown3d@gmail.com?subject=OpenTTD%20Online%20community%20server%20listing">Email a listing request</a></div><a href="/contact">Other contact information</a></div>
+        <div><label for="server-details">Server details template</label><textarea id="server-details" spellcheck="false">OpenTTD Online - Server Details
+Template version: 1
+
+SERVER
+Server display name:
+Preferred server slug: auto
 Public hostname or IP:
 Game TCP port: 3979
 OpenTTD version: 15.3
 Required NewGRFs/content: None
-Password required: Yes / No
-Reset policy:
+Content/download link (optional):
+Game password required: No
 Typical uptime:
-Contact name:</textarea><div class="actions"><button class="cta secondary" type="button" data-copy="server-details">Copy server details</button></div><p class="small">This page does not submit a registration automatically. Paste the completed details into your email.</p></div>
+World reset policy:
+Official OpenTTD visibility: Unknown
+Official listing URL (optional):
+
+CONTACT
+Owner/admin name or handle:
+Private contact email:
+Preferred contact method: Email
+Secondary contact (optional, e.g. Discord handle):
+Timezone and availability (optional):
+Public support link (optional):
+
+AUTHORIZATION
+I am authorized to register this server: Yes / No
+Access restrictions for the gateway (optional):
+Other notes (optional):</textarea><div class="actions"><button class="cta secondary" type="button" data-copy="server-details">Copy server details</button></div><p class="small">This page does not submit a registration automatically. Paste the completed details into your email.</p></div>
       </div>
     </section>
     <section aria-labelledby="questions-title">
@@ -85,6 +104,8 @@ Contact name:</textarea><div class="actions"><button class="cta secondary" type=
       <details><summary>Does public advertising add my server to OpenTTD Online?</summary><p>No. Public advertising registers the server with OpenTTD’s own directory. OpenTTD Online also needs a reviewed gateway route and list entry. A server can participate in both; <a href="#public-listing">see the public-listing setting above</a>.</p></details>
       <details><summary>How do players keep their companies?</summary><p>Keep the server’s saved world and avoid deleting its data volume. Players need to retain their saved player identity too. If an identity was lost, a company member or administrator can authorize the returning player. Reusing a display name alone does not restore access.</p></details>
       <details><summary>Can I use an existing server or my own gateway?</summary><p>Yes. A compatible, reachable standard server does not need to be reinstalled or converted. Send its version, content requirements, hostname and port. If you already run your own WSS gateway, include the endpoint so we can review TLS, allowed origins and client compatibility.</p></details>
+      <details><summary>What happens after approval?</summary><p>We add an approved gateway route to your game server and update the supported client list. Players can then join through our gateway while you continue running your normal OpenTTD server.</p></details>
+    </section>
   </main>
   <footer><div class="container"><a class="brand" href="/"><img src="/favicon.png" alt="" width="22" height="22" />OpenTTD Online</a><nav class="footer-links" aria-label="Footer"><a href="/">Home</a><a href="/ios">iOS App</a><a href="/updates">Updates</a><a href="/contact">Contact</a><a href="/privacy">Privacy</a><a href="https://github.com/swords02/openttd-online" target="_blank" rel="noopener">View Source</a></nav><p class="small">© <span id="year"></span> Overgrown Studio · An unofficial community project.</p></div></footer>
   <script>
