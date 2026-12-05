@@ -187,25 +187,36 @@
 
   <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-9145511719373088"
      crossorigin="anonymous"></script>
+  <link rel="stylesheet" href="/assets/site-navigation.css?v=20969439bcbe" />
+  <script src="/assets/site-navigation.js?v=20969439bcbe" defer></script>
 </head>
 
 <body>
-  <header>
-    <div class="container nav">
-      <a class="brand" href="/" style="text-decoration:none;">
-        <img src="favicon.png" alt="OpenTTD Online logo" width="24" height="24" />
-        OpenTTD Online
-      </a>
-      <span class="pill">OpenTTD 15.3 • Browser Play • Now with multiplayer!</span>
-      <div class="btn-row">
-        <a class="cta secondary" href="#about">About</a>
-        <a class="cta secondary" href="/ios">Get iOS App</a>
-        <a class="cta" href="/play" target="_blank" rel="noopener">Launch Game</a>
+  <!-- site-header:start -->
+  <a class="site-skip-link" href="#main-content">Skip to content</a>
+  <header class="site-header" id="site-header">
+    <div class="site-shell">
+      <div class="site-brand-block">
+        <a class="site-brand" href="/" aria-label="OpenTTD Online home"><img src="/favicon.png" width="28" height="28" alt="" /><span>OpenTTD Online</span></a>
+        <p class="site-tagline">OpenTTD 15.3 • Browser Play • Now with multiplayer!</p>
+      </div>
+      <button class="site-menu-toggle" type="button" aria-expanded="false" aria-controls="site-main-navigation" hidden>Menu <span aria-hidden="true">☰</span></button>
+      <nav class="site-menu" id="site-main-navigation" aria-label="Main navigation">
+        <a class="site-nav-link" href="/" aria-current="page">Home</a>
+        <a class="site-nav-link" href="/#about">About</a>
+        <a class="site-nav-link" href="/servers">Host a Server</a>
+        <a class="site-nav-link" href="/updates">Updates</a>
+        <a class="site-nav-link" href="/donate">Support</a>
+      </nav>
+      <div class="site-header-actions" aria-label="Play options">
+        <a class="site-action site-action-secondary" href="/ios">Get iOS App</a>
+        <a class="site-action site-action-primary" href="/play" target="_blank" rel="noopener">Launch Game</a>
       </div>
     </div>
   </header>
+  <!-- site-header:end -->
 
-  <main class="container">
+  <main id="main-content" tabindex="-1" class="container">
     <!-- HERO -->
     <section class="hero">
       <div>
@@ -574,26 +585,19 @@
     </section>
   </main>
 
-  <footer>
-    <div class="container">
-      <div style="display:flex; gap:10px; flex-wrap:wrap; align-items:center;">
-        <img src="/favicon.png" alt="" width="18" height="18" />
-        <span>© <span id="y"></span><a href="https://overgrownstudio.com/" target="_blank" rel="noopener"> Overgrown Studio</a></span>
-        <span>•</span>
-        <a href="/privacy" target="_blank" rel="noopener">Privacy</a>
-        <span>•</span>
-        <a href="/contact" target="_blank" rel="noopener">Contact</a>
-        <span>•</span>
-        <a href="https://embed.openttdonline.com/" target="_blank" rel="noopener">Embed OpenTTD Online</a>
-        <span>•</span>
-        <a href="https://github.com/swords02/openttd-online" target="_blank" rel="noopener">View Source</a>
-        <span>•</span>
-        <a href="/ios">OpenTTD for iOS</a>
-        <span>•</span>
-        <a href="/servers">Host a Server</a>
-      </div>
+  <!-- site-footer:start -->
+  <footer class="site-footer" id="site-footer">
+    <div class="site-footer-shell">
+      <div class="site-footer-intro"><a class="site-brand" href="/"><img src="/favicon.png" width="26" height="26" alt="" /><span>OpenTTD Online</span></a><p>Build your transport empire. Play together.</p></div>
+      <nav class="site-footer-grid" aria-label="Footer navigation">
+        <section class="site-footer-group" aria-label="Play &amp; learn"><h2>Play &amp; learn</h2><ul><li><a class="site-footer-link" href="/" aria-current="page">Home</a></li><li><a class="site-footer-link" href="/play" target="_blank" rel="noopener">Launch Game</a></li><li><a class="site-footer-link" href="/ios">Get iOS App</a></li><li><a class="site-footer-link" href="/#about">About</a></li><li><a class="site-footer-link" href="/#features">Features</a></li><li><a class="site-footer-link" href="/#tutorial">Getting Started</a></li><li><a class="site-footer-link" href="https://wiki.openttd.org/en/Manual/Tutorial/" target="_blank" rel="noopener">Official OpenTTD Tutorial</a></li></ul></section>
+        <section class="site-footer-group" aria-label="Community"><h2>Community</h2><ul><li><a class="site-footer-link" href="/servers">Host a Server</a></li><li><a class="site-footer-link" href="/updates">Updates</a></li><li><a class="site-footer-link" href="/#reviews">Player Reviews</a></li><li><a class="site-footer-link" href="/donate">Support OpenTTD Online</a></li><li><a class="site-footer-link" href="/contact">Contact</a></li></ul></section>
+        <section class="site-footer-group" aria-label="Project"><h2>Project</h2><ul><li><a class="site-footer-link" href="https://embed.openttdonline.com/" target="_blank" rel="noopener">Embed OpenTTD Online</a></li><li><a class="site-footer-link" href="https://github.com/swords02/openttd-online" target="_blank" rel="noopener">View Source</a></li><li><a class="site-footer-link" href="/privacy">Privacy</a></li></ul></section>
+      </nav>
+      <div class="site-footer-bottom"><p>© <span id="y" data-site-year>2026</span> <a class="site-studio-link" href="https://overgrownstudio.com/">Overgrown Studio</a></p><p>An unofficial community project. Not affiliated with or endorsed by the official OpenTTD team.</p></div>
     </div>
   </footer>
+  <!-- site-footer:end -->
 
   <script>
     document.getElementById('y').textContent = new Date().getFullYear();

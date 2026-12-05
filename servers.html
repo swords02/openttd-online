@@ -24,13 +24,34 @@
     @media(max-width:760px){.container{padding:18px}.nav{align-items:flex-start;flex-direction:column;gap:10px}.nav nav{gap:10px 18px}.hero{grid-template-columns:1fr;gap:24px;padding-top:30px}h1{max-width:18ch}.hero .shot img{aspect-ratio:16/9}.step{padding:20px 16px;grid-template-columns:32px minmax(0,1fr);gap:12px}.step::before{width:30px;height:30px}.request{grid-template-columns:1fr;padding:22px;gap:12px}.actions .cta{flex:1 1 200px}.code-box pre{padding:64px 14px 16px;font-size:.875rem}.notice{padding:16px}.lead{font-size:1.05rem}}
     @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
   </style>
+  <link rel="stylesheet" href="/assets/site-navigation.css?v=20969439bcbe" />
+  <script src="/assets/site-navigation.js?v=20969439bcbe" defer></script>
 </head>
 <body>
-  <header><div class="container nav">
-    <a class="brand" href="/"><img src="/favicon.png" alt="" width="26" height="26" />OpenTTD Online</a>
-    <nav aria-label="Main navigation"><a href="/">Home</a><a href="/servers" aria-current="page">Host a Server</a><a href="/ios">iOS App</a><a href="/play">Play</a><a href="/contact">Contact</a></nav>
-  </div></header>
-  <main class="container">
+  <!-- site-header:start -->
+  <a class="site-skip-link" href="#main-content">Skip to content</a>
+  <header class="site-header" id="site-header">
+    <div class="site-shell">
+      <div class="site-brand-block">
+        <a class="site-brand" href="/" aria-label="OpenTTD Online home"><img src="/favicon.png" width="28" height="28" alt="" /><span>OpenTTD Online</span></a>
+        <p class="site-tagline">OpenTTD 15.3 • Browser Play • Now with multiplayer!</p>
+      </div>
+      <button class="site-menu-toggle" type="button" aria-expanded="false" aria-controls="site-main-navigation" hidden>Menu <span aria-hidden="true">☰</span></button>
+      <nav class="site-menu" id="site-main-navigation" aria-label="Main navigation">
+        <a class="site-nav-link" href="/">Home</a>
+        <a class="site-nav-link" href="/#about">About</a>
+        <a class="site-nav-link" href="/servers" aria-current="page">Host a Server</a>
+        <a class="site-nav-link" href="/updates">Updates</a>
+        <a class="site-nav-link" href="/donate">Support</a>
+      </nav>
+      <div class="site-header-actions" aria-label="Play options">
+        <a class="site-action site-action-secondary" href="/ios">Get iOS App</a>
+        <a class="site-action site-action-primary" href="/play" target="_blank" rel="noopener">Launch Game</a>
+      </div>
+    </div>
+  </header>
+  <!-- site-header:end -->
+  <main id="main-content" tabindex="-1" class="container">
     <section class="hero" aria-labelledby="page-title">
       <div>
         <p class="eyebrow">Community servers · OpenTTD 15.3</p>
@@ -101,9 +122,21 @@ Other notes (optional):</textarea><div class="actions"><button class="cta second
       <details><summary>What happens after approval?</summary><p>We add an approved gateway route to your game server and update the supported client list. Players can then join through our gateway while you continue running your normal OpenTTD server.</p></details>
     </section>
   </main>
-  <footer><div class="container"><a class="brand" href="/"><img src="/favicon.png" alt="" width="22" height="22" />OpenTTD Online</a><nav class="footer-links" aria-label="Footer"><a href="/">Home</a><a href="/ios">iOS App</a><a href="/updates">Updates</a><a href="/contact">Contact</a><a href="/privacy">Privacy</a><a href="https://github.com/swords02/openttd-online" target="_blank" rel="noopener">View Source</a></nav><p class="small">© <span id="year"></span> Overgrown Studio · An unofficial community project.</p></div></footer>
+  <!-- site-footer:start -->
+  <footer class="site-footer" id="site-footer">
+    <div class="site-footer-shell">
+      <div class="site-footer-intro"><a class="site-brand" href="/"><img src="/favicon.png" width="26" height="26" alt="" /><span>OpenTTD Online</span></a><p>Build your transport empire. Play together.</p></div>
+      <nav class="site-footer-grid" aria-label="Footer navigation">
+        <section class="site-footer-group" aria-label="Play &amp; learn"><h2>Play &amp; learn</h2><ul><li><a class="site-footer-link" href="/">Home</a></li><li><a class="site-footer-link" href="/play" target="_blank" rel="noopener">Launch Game</a></li><li><a class="site-footer-link" href="/ios">Get iOS App</a></li><li><a class="site-footer-link" href="/#about">About</a></li><li><a class="site-footer-link" href="/#features">Features</a></li><li><a class="site-footer-link" href="/#tutorial">Getting Started</a></li><li><a class="site-footer-link" href="https://wiki.openttd.org/en/Manual/Tutorial/" target="_blank" rel="noopener">Official OpenTTD Tutorial</a></li></ul></section>
+        <section class="site-footer-group" aria-label="Community"><h2>Community</h2><ul><li><a class="site-footer-link" href="/servers" aria-current="page">Host a Server</a></li><li><a class="site-footer-link" href="/updates">Updates</a></li><li><a class="site-footer-link" href="/#reviews">Player Reviews</a></li><li><a class="site-footer-link" href="/donate">Support OpenTTD Online</a></li><li><a class="site-footer-link" href="/contact">Contact</a></li></ul></section>
+        <section class="site-footer-group" aria-label="Project"><h2>Project</h2><ul><li><a class="site-footer-link" href="https://embed.openttdonline.com/" target="_blank" rel="noopener">Embed OpenTTD Online</a></li><li><a class="site-footer-link" href="https://github.com/swords02/openttd-online" target="_blank" rel="noopener">View Source</a></li><li><a class="site-footer-link" href="/privacy">Privacy</a></li></ul></section>
+      </nav>
+      <div class="site-footer-bottom"><p>© <span id="y" data-site-year>2026</span> <a class="site-studio-link" href="https://overgrownstudio.com/">Overgrown Studio</a></p><p>An unofficial community project. Not affiliated with or endorsed by the official OpenTTD team.</p></div>
+    </div>
+  </footer>
+  <!-- site-footer:end -->
   <script>
-    document.getElementById('year').textContent = new Date().getFullYear();
+    document.getElementById('y').textContent = new Date().getFullYear();
     document.querySelectorAll('[data-copy]').forEach(button => button.addEventListener('click', async () => {
       const source = document.getElementById(button.dataset.copy);
       const text = source.value === undefined ? source.textContent : source.value;

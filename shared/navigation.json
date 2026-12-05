@@ -1,0 +1,48 @@
+{
+  "brand": "OpenTTD Online",
+  "tagline": "OpenTTD 15.3 • Browser Play • Now with multiplayer!",
+  "studio": { "label": "Overgrown Studio", "href": "https://overgrownstudio.com/" },
+  "header": [
+    { "label": "Home", "href": "/" },
+    { "label": "About", "href": "/#about" },
+    { "label": "Host a Server", "href": "/servers" },
+    { "label": "Updates", "href": "/updates" },
+    { "label": "Support", "href": "/donate" }
+  ],
+  "actions": [
+    { "label": "Get iOS App", "href": "/ios", "style": "secondary" },
+    { "label": "Launch Game", "href": "/play", "style": "primary", "external": true }
+  ],
+  "footer": [
+    { "label": "Play & learn", "links": [
+      { "label": "Home", "href": "/" },
+      { "label": "Launch Game", "href": "/play", "external": true },
+      { "label": "Get iOS App", "href": "/ios" },
+      { "label": "About", "href": "/#about" },
+      { "label": "Features", "href": "/#features" },
+      { "label": "Getting Started", "href": "/#tutorial" },
+      { "label": "Official OpenTTD Tutorial", "href": "https://wiki.openttd.org/en/Manual/Tutorial/", "external": true }
+    ] },
+    { "label": "Community", "links": [
+      { "label": "Host a Server", "href": "/servers" },
+      { "label": "Updates", "href": "/updates" },
+      { "label": "Player Reviews", "href": "/#reviews" },
+      { "label": "Support OpenTTD Online", "href": "/donate" },
+      { "label": "Contact", "href": "/contact" }
+    ] },
+    { "label": "Project", "links": [
+      { "label": "Embed OpenTTD Online", "href": "https://embed.openttdonline.com/", "external": true },
+      { "label": "View Source", "href": "https://github.com/swords02/openttd-online", "external": true },
+      { "label": "Privacy", "href": "/privacy" }
+    ] }
+  ],
+  "pages": [
+    { "file": "index.html", "path": "/" },
+    { "file": "ios/index.html", "path": "/ios" },
+    { "file": "servers.html", "path": "/servers" },
+    { "file": "updates.html", "path": "/updates" },
+    { "file": "donate.html", "path": "/donate" },
+    { "file": "contact.html", "path": "/contact" },
+    { "file": "privacy.html", "path": "/privacy" }
+  ]
+}
