@@ -1,0 +1,116 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <title>Host a Community Server | OpenTTD Online</title>
+  <meta name="description" content="Set up an OpenTTD 15.3 community server and request a listing in OpenTTD Online. A simple Docker starter, setup steps, and answers for hosts." />
+  <link rel="canonical" href="https://openttdonline.com/servers" />
+  <link rel="icon" type="image/png" href="/favicon.png" />
+  <style>
+    :root{color-scheme:dark;--bg:#0e1117;--card:#171a22;--text:#e6edf3;--muted:#a8b4c6;--accent:#f59e0b;--line:#2a3145;--radius:14px;--shadow:0 10px 30px #0005}
+    *{box-sizing:border-box}html{scroll-behavior:smooth;scroll-padding-top:100px}body{margin:0;background:var(--bg);color:var(--text);font:1rem/1.65 system-ui,-apple-system,Segoe UI,Roboto,Arial,sans-serif;-webkit-text-size-adjust:100%}
+    body::before{content:"";position:fixed;inset:0;background:radial-gradient(700px 400px at 15% 0%,#f59e0b12,transparent 65%);pointer-events:none;z-index:-1}
+    a{color:inherit}img{max-width:100%;height:auto}.container{width:100%;max-width:1100px;margin:auto;padding:24px}
+    header{position:sticky;top:0;z-index:10;background:#0e1117ed;backdrop-filter:blur(8px);border-bottom:1px solid #232838}.nav{display:flex;align-items:center;justify-content:space-between;gap:24px;padding-top:14px;padding-bottom:14px}.brand{display:flex;align-items:center;gap:10px;font-weight:700;text-decoration:none;white-space:nowrap}.nav nav{display:flex;flex-wrap:wrap;gap:18px}.nav nav a{font-size:.9rem;color:var(--muted);text-decoration:none}.nav nav a[aria-current]{color:var(--accent)}
+    h1,h2,h3{letter-spacing:-.02em;line-height:1.2}h1{font-size:clamp(2.25rem,5vw,3.5rem);margin:0 0 20px;max-width:13ch}h2{font-size:1.6rem;margin:0 0 14px}h3{font-size:1.2rem;margin:0 0 12px}p{color:var(--muted);margin:0 0 16px}strong{color:var(--text)}.eyebrow{color:var(--accent);font-size:.875rem;font-weight:700;letter-spacing:.08em;text-transform:uppercase;margin-bottom:12px}.lead{font-size:1.15rem;max-width:55ch}.small{font-size:.875rem}
+    .hero{display:grid;grid-template-columns:1.05fr 1fr;gap:44px;align-items:center;padding:48px 0 36px}.actions{display:flex;flex-wrap:wrap;gap:12px;margin:24px 0 14px}.cta{display:inline-flex;justify-content:center;align-items:center;min-height:46px;padding:12px 20px;border-radius:12px;background:linear-gradient(180deg,var(--accent),#dd8a05);color:#111;text-decoration:none;font:700 1rem/1.35 system-ui;border:1px solid transparent;cursor:pointer}.cta.secondary{background:#22293a;color:var(--text);border-color:var(--line)}a:focus-visible,button:focus-visible,summary:focus-visible,textarea:focus-visible{outline:3px solid var(--accent);outline-offset:4px}.cta:hover{filter:brightness(1.08)}
+    .shot{margin:0;border:1px solid var(--line);border-radius:var(--radius);overflow:hidden;box-shadow:var(--shadow);background:var(--card)}.shot img{display:block;width:100%;aspect-ratio:4/3;object-fit:cover}.shot figcaption{padding:16px 18px;font-size:.875rem;color:var(--muted)}
+    .notice{border:1px solid #6e4d1c;border-left:3px solid var(--accent);background:#f59e0b08;border-radius:12px;padding:18px 22px;margin:0 0 38px}.notice p{margin:0}
+    section{padding:24px 0}.steps{list-style:none;padding:0;margin:24px 0 0;display:grid;gap:16px;counter-reset:step}.step{display:grid;grid-template-columns:42px minmax(0,1fr);gap:18px;padding:24px;background:linear-gradient(180deg,#171a22,#141a26);border:1px solid #232838;border-radius:var(--radius);counter-increment:step}.step::before{content:counter(step);display:grid;place-items:center;align-self:start;width:36px;height:36px;border:1px solid #61471c;background:#f59e0b0d;color:var(--accent);border-radius:10px;font-weight:800}.step p:last-child{margin-bottom:0}.step ul{padding-left:20px;color:var(--muted)}
+    .code-box{position:relative;background:#0b0e14;border:1px solid var(--line);border-radius:10px;margin:16px 0;overflow:hidden}.code-box pre{margin:0;padding:20px 92px 20px 18px;overflow:auto;font:.9rem/1.7 ui-monospace,SFMono-Regular,Consolas,monospace;color:var(--text)}.copy{position:absolute;right:10px;top:10px;min-height:40px;padding:8px 12px;background:#22293a;color:var(--text);border:1px solid var(--line);border-radius:8px;font:600 .875rem system-ui;cursor:pointer}.path{display:inline-block;font-family:ui-monospace,SFMono-Regular,Consolas,monospace;color:var(--text);overflow-wrap:anywhere}.status{min-height:1.5em;margin:8px 0 0;color:var(--accent);font-size:.875rem}
+    .request{display:grid;grid-template-columns:1fr 1.05fr;gap:28px;border:1px solid var(--line);border-radius:var(--radius);background:var(--card);padding:28px;margin-top:20px}.request textarea{display:block;width:100%;min-height:240px;padding:16px;background:#0b0e14;border:1px solid var(--line);border-radius:10px;color:var(--text);font:.9rem/1.65 ui-monospace,SFMono-Regular,Consolas,monospace;resize:vertical}.request .actions{margin:14px 0}.request label{display:block;margin-bottom:10px;font-weight:700}
+    details{border-bottom:1px solid #232838;padding:18px 0}summary{font-weight:700;cursor:pointer;min-height:32px}details p{margin:12px 0 0;max-width:85ch}footer{border-top:1px solid #232838;margin-top:32px;padding:12px 0 36px}.footer-links{display:flex;flex-wrap:wrap;gap:18px;margin:10px 0 16px}.footer-links a{font-size:.9rem;color:var(--muted)}
+    @media(max-width:760px){.container{padding:18px}.nav{align-items:flex-start;flex-direction:column;gap:10px}.nav nav{gap:10px 18px}.hero{grid-template-columns:1fr;gap:24px;padding-top:30px}h1{max-width:18ch}.hero .shot img{aspect-ratio:16/9}.step{padding:20px 16px;grid-template-columns:32px minmax(0,1fr);gap:12px}.step::before{width:30px;height:30px}.request{grid-template-columns:1fr;padding:22px;gap:12px}.actions .cta{flex:1 1 200px}.code-box pre{padding:64px 14px 16px;font-size:.875rem}.notice{padding:16px}.lead{font-size:1.05rem}}
+    @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+  </style>
+</head>
+<body>
+  <header><div class="container nav">
+    <a class="brand" href="/"><img src="/favicon.png" alt="" width="26" height="26" />OpenTTD Online</a>
+    <nav aria-label="Main navigation"><a href="/">Home</a><a href="/servers" aria-current="page">Host a Server</a><a href="/ios">iOS App</a><a href="/play">Play</a><a href="/contact">Contact</a></nav>
+  </div></header>
+  <main class="container">
+    <section class="hero" aria-labelledby="page-title">
+      <div>
+        <p class="eyebrow">Community servers · OpenTTD 15.3</p>
+        <h1 id="page-title">Host a world.<br />Play together.</h1>
+        <p class="lead">Run your own OpenTTD server and request a place in OpenTTD Online’s multiplayer list.</p>
+        <p>Use a normal OpenTTD server on a computer or VPS. We handle the WebSocket connection after your listing is approved.</p>
+        <div class="actions"><a class="cta" href="#setup">Set up a normal server</a><a class="cta secondary" href="#request">I already host a server</a></div>
+        <p class="small">OpenTTD 15.3 · A reachable game port · Docker is optional</p>
+      </div>
+      <figure class="shot"><img src="/images/screenshot-2.webp" alt="An OpenTTD transport network with coastal towns, trains and ships" width="1200" height="900" /><figcaption>Your server keeps the world and its companies. Players join from a compatible client.</figcaption></figure>
+    </section>
+    <aside class="notice"><p><strong>Server listings are manually approved.</strong> Starting a server does not automatically add it to our list. Send us its details after setup.</p></aside>
+    <section id="setup" aria-labelledby="setup-title">
+      <h2 id="setup-title">Get set up in four steps</h2>
+      <p>The first three steps are ordinary OpenTTD hosting. Requesting a listing is the extra step for our players. Already hosting? <a href="#request">Send us your server details</a>.</p>
+      <ol class="steps">
+        <li class="step"><div><h3>Start a normal OpenTTD server</h3><p>Install <strong>OpenTTD 15.3</strong> with base graphics on your host. Use <strong>Multiplayer → Start Server</strong> in the desktop game, or launch its dedicated server from a terminal:</p><div class="code-box"><pre><code id="start-command">openttd -D</code></pre><button class="copy" type="button" data-copy="start-command" aria-label="Copy dedicated server command">Copy</button></div><p class="small">Use your installed executable’s path if needed. On Windows, the executable is <span class="path">openttd.exe</span>. This works with the standard game; no custom server build or WebSocket software is required.</p><details><summary>Prefer Docker? Use the optional starter.</summary><p><a href="/downloads/openttd-community-server-starter.zip" download>Download the Docker starter</a>, extract it, and change <span class="path">server_name</span> in <span class="path">community-server/server/openttd.cfg</span> before the first launch. With Docker running, open a terminal in the extracted folder:</p><div class="code-box"><pre><code id="docker-command">cd community-server
+docker compose up -d --build game</code></pre><button class="copy" type="button" data-copy="docker-command" aria-label="Copy Docker server commands">Copy</button></div><p>The first build downloads the game and base graphics. Your config and saves stay in the <span class="path">game-data</span> volume.</p></details></div></li>
+        <li class="step"><div><h3>Name your world and keep it saved</h3><p>Choose a server name, start a new world or load an existing save, and keep the host running. Preserve your saves and configuration across restarts.</p><p>Choose <strong>Public</strong> if you also want to appear in OpenTTD’s own directory. Our gateway can also connect directly to a reachable server that is not advertised there. Keep custom content compatible with your players.</p></div></li>
+        <li class="step"><div><h3>Make it reachable</h3><p>Use a public hostname or IP. Allow or forward <strong>port 3979 TCP and UDP</strong> to the server for the starter’s public hosting setup.</p><p>If only our gateway will connect, we can help confirm the required TCP access. If your connection cannot accept inbound traffic, use an externally reachable host.</p><p class="small">If using Docker, check startup with <span class="path">docker compose logs --tail=60 game</span>.</p></div></li>
+        <li class="step"><div><h3>Request your listing</h3><p>Send the details below. We’ll check compatibility and reachability, add an approved WebSocket route, and include your server in the supported client list.</p><p><strong>You do not need to build your own WebSocket gateway</strong> for the centrally managed listing.</p><a class="cta secondary" href="#request">Prepare server details</a></div></li>
+      </ol>
+      <p class="status" id="copy-status" role="status" aria-live="polite"></p>
+    </section>
+    <section id="public-listing" aria-labelledby="public-title">
+      <h2 id="public-title">Appear in the regular OpenTTD server list too</h2>
+      <p><strong>Yes, your server can be on both lists.</strong> Choose <strong>Public</strong> in the desktop game’s Start Server window, or run this in your dedicated server’s OpenTTD console:</p>
+      <div class="code-box"><pre><code id="public-command">set server_game_type public</code></pre><button class="copy" type="button" data-copy="public-command" aria-label="Copy public server setting">Copy</button></div>
+      <p>For a persistent config, set <span class="path">server_game_type = public</span> under <span class="path">[network]</span> in the server’s active <span class="path">openttd.cfg</span>. Save and stop the server before editing that file. Our optional Docker starter already uses this setting.</p>
+      <ul><li><strong>Official OpenTTD directory:</strong> the game server registers with OpenTTD’s Game Coordinator. Check the desktop game’s public server browser or <a href="https://servers.openttd.org/" target="_blank" rel="noopener">the official server list</a> after registration succeeds.</li><li><strong>OpenTTD Online:</strong> send a listing request below. We add the approved WebSocket route and our client-list entry. A listing in either directory does not automatically create a listing in the other.</li></ul>
+      <p>If it does not appear, confirm Public visibility, check the server’s registration logs, and verify DNS and network access. Allow normal game-port access for direct players; opening only the WebSocket gateway is not the same as exposing the game server.</p>
+      <details><summary>Network details for public advertising</summary><p>OpenTTD 15.3 uses TCP 3976 for its Game Coordinator, with outbound TCP 3975/3974 for STUN/TURN fallback. The default game port is TCP/UDP 3979. Permit the necessary outbound connections and configure inbound game-port access for direct hosting. For several game containers on one host, the operator must plan distinct game ports and consistent advertising/port mappings. The existing central gateway routes do not publish those TCP listeners automatically.</p></details>
+    </section>
+    <section id="request" aria-labelledby="request-title">
+      <h2 id="request-title">Ready to join the community list?</h2>
+      <div class="request">
+        <div><h3>Send us your server details</h3><p>Fill in the template, then email it to the project contact. A listing request is reviewed before anything goes live.</p><p>Include your content requirements and reset policy so players know what to expect.</p><p class="small">Keep administrator passwords, SSH credentials, and private player keys to yourself.</p><div class="actions"><a class="cta" href="mailto:overgrown3d@gmail.com?subject=OpenTTD%20Online%20community%20server%20listing">Email a listing request</a></div><a href="/contact">Other contact information</a></div>
+        <div><label for="server-details">Server details template</label><textarea id="server-details" spellcheck="false">Server name:
+Public hostname or IP:
+Game TCP port: 3979
+OpenTTD version: 15.3
+Required NewGRFs/content: None
+Password required: Yes / No
+Reset policy:
+Typical uptime:
+Contact name:</textarea><div class="actions"><button class="cta secondary" type="button" data-copy="server-details">Copy server details</button></div><p class="small">This page does not submit a registration automatically. Paste the completed details into your email.</p></div>
+      </div>
+    </section>
+    <section aria-labelledby="questions-title">
+      <h2 id="questions-title">A few useful answers</h2>
+      <details><summary>Can I host directly on my phone or in the browser?</summary><p>This setup runs a dedicated server on a computer or VPS. The phone app and browser connect as players; they do not host a persistent server on our gateway.</p></details>
+      <details><summary>Does public advertising add my server to OpenTTD Online?</summary><p>No. Public advertising registers the server with OpenTTD’s own directory. OpenTTD Online also needs a reviewed gateway route and list entry. A server can participate in both; <a href="#public-listing">see the public-listing setting above</a>.</p></details>
+      <details><summary>How do players keep their companies?</summary><p>Keep the server’s saved world and avoid deleting its data volume. Players need to retain their saved player identity too. If an identity was lost, a company member or administrator can authorize the returning player. Reusing a display name alone does not restore access.</p></details>
+      <details><summary>Can I use an existing server or my own gateway?</summary><p>Yes. A compatible, reachable standard server does not need to be reinstalled or converted. Send its version, content requirements, hostname and port. If you already run your own WSS gateway, include the endpoint so we can review TLS, allowed origins and client compatibility.</p></details>
+      <details><summary>Where are the detailed operator instructions?</summary><p><a href="/downloads/server-operator-guide.txt" download>Download the full server guide</a> for gateway configuration, server-list entries, backups and verified company recovery.</p></details>
+    </section>
+  </main>
+  <footer><div class="container"><a class="brand" href="/"><img src="/favicon.png" alt="" width="22" height="22" />OpenTTD Online</a><nav class="footer-links" aria-label="Footer"><a href="/">Home</a><a href="/ios">iOS App</a><a href="/updates">Updates</a><a href="/contact">Contact</a><a href="/privacy">Privacy</a><a href="https://github.com/swords02/openttd-online" target="_blank" rel="noopener">View Source</a></nav><p class="small">© <span id="year"></span> Overgrown Studio · An unofficial community project.</p></div></footer>
+  <script>
+    document.getElementById('year').textContent = new Date().getFullYear();
+    document.querySelectorAll('[data-copy]').forEach(button => button.addEventListener('click', async () => {
+      const source = document.getElementById(button.dataset.copy);
+      const text = source.value === undefined ? source.textContent : source.value;
+      const status = document.getElementById('copy-status');
+      try {
+        if (!navigator.clipboard || !window.isSecureContext) throw new Error('Clipboard unavailable');
+        await navigator.clipboard.writeText(text);
+        button.textContent = 'Copied';
+        status.textContent = 'Copied. Paste it where you need it.';
+      } catch (_) {
+        const field = source.tagName === 'TEXTAREA' ? source : document.createElement('textarea');
+        if (field !== source) { field.value = text; field.style.position = 'fixed'; field.style.left = '-9999px'; document.body.appendChild(field); }
+        field.focus(); field.select();
+        let copied = false;
+        try { copied = document.execCommand('copy'); } catch (_) {}
+        if (field !== source) field.remove();
+        status.textContent = copied ? 'Copied. Paste it where you need it.' : 'Select the text and copy it using your device’s copy command.';
+        button.textContent = copied ? 'Copied' : 'Copy';
+      }
+    }));
+  </script>
+</body>
+</html>

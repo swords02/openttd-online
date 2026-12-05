@@ -43,4 +43,10 @@
     <priority>0.9</priority>
   </url>
 
+  <url>
+    <loc>https://openttdonline.com/servers</loc>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+  </url>
+
 </urlset>
