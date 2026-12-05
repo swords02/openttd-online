@@ -23,6 +23,6 @@ This game is open-source; you can view and download the source files at https://
 - Chris Sawyer / MicroProse — Creators of the original Transport Tycoon Deluxe
 - This port — Developed by Owen Gerke
 
-View my portfolio: https://owengerke.cc/
+View my portfolio: https://owengerke.cc/ - https://overgrownstudio.com/
 
 Visit the official OpenTTD Website: https://www.openttd.org/
